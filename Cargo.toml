@@ -1,0 +1,79 @@
+[package]
+name = "easypeasyeffects"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.93"
+description = "Microphone effects for PipeWire (noise suppression, gate, EQ, compressor, auto gain) — never touches your other streams"
+license = "GPL-3.0-only"
+repository = "https://github.com/Kisakay/EasyPeasyEffects"
+readme = "README.md"
+keywords = ["pipewire", "audio", "microphone", "rnnoise", "easyeffects"]
+categories = ["multimedia::audio"]
+
+[dependencies]
+pipewire = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1"
+argh = "0.1"
+log = "0.4"
+env_logger = { version = "0.11", default-features = false, features = ["auto-color", "humantime"] }
+anyhow = "1"
+# RNNoise rewritten in pure Rust: no library or LADSPA plugin to install.
+nnnoiseless = { version = "0.5", default-features = false }
+
+# Window: the COSMIC toolkit (iced) with the system theme, like VeeMeeter. Not
+# on crates.io: the commit is pinned by Cargo.lock (CI builds with --locked).
+[dependencies.libcosmic]
+git = "https://github.com/pop-os/libcosmic"
+default-features = false
+features = ["winit", "wayland", "x11", "tokio", "multi-window", "dbus-config", "wgpu"]
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
+
+# The DSP runs in real time: keep dependencies fast even in debug builds.
+[profile.dev.package."*"]
+opt-level = 2
+
+[package.metadata.deb]
+maintainer = "Kisakay <kisakay@users.noreply.github.com>"
+section = "sound"
+priority = "optional"
+extended-description = """\
+EasyPeasyEffects cleans up your microphone (noise suppression, noise gate, \
+equalizer, compressor, auto gain, pitch, limiter) and exposes the result as a \
+virtual microphone. Unlike EasyEffects it never grabs your applications' \
+streams: it only reads the microphone you pick and only writes where you tell \
+it to."""
+depends = "$auto, pipewire, wireplumber, libxkbcommon0, libwayland-client0, fontconfig, libvulkan1"
+assets = [
+    ["target/release/easypeasyeffects", "usr/bin/", "755"],
+    ["assets/easypeasyeffects.desktop", "usr/share/applications/", "644"],
+    ["assets/easypeasyeffects.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["assets/easypeasyeffects.service", "usr/lib/systemd/user/", "644"],
+    ["README.md", "usr/share/doc/easypeasyeffects/README.md", "644"],
+]
+
+[package.metadata.generate-rpm]
+summary = "Microphone effects for PipeWire that never touch your other streams"
+assets = [
+    { source = "target/release/easypeasyeffects", dest = "/usr/bin/easypeasyeffects", mode = "755" },
+    { source = "assets/easypeasyeffects.desktop", dest = "/usr/share/applications/easypeasyeffects.desktop", mode = "644" },
+    { source = "assets/easypeasyeffects.svg", dest = "/usr/share/icons/hicolor/scalable/apps/easypeasyeffects.svg", mode = "644" },
+    { source = "assets/easypeasyeffects.service", dest = "/usr/lib/systemd/user/easypeasyeffects.service", mode = "644" },
+    { source = "README.md", dest = "/usr/share/doc/easypeasyeffects/README.md", mode = "644", doc = true },
+    { source = "LICENSE", dest = "/usr/share/licenses/easypeasyeffects/LICENSE", mode = "644", doc = true },
+]
+auto-req = "auto"
+
+[package.metadata.generate-rpm.requires]
+pipewire = "*"
+wireplumber = "*"
+libxkbcommon = "*"
+libwayland-client = "*"
+fontconfig = "*"
+vulkan-loader = "*"
