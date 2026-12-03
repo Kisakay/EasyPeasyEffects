@@ -1,0 +1,22 @@
+[Unit]
+Description=EasyPeasyEffects microphone effects
+Documentation=https://github.com/Kisakay/EasyPeasyEffects
+# Le moteur vit dans le graphe PipeWire : il démarre et s'arrête avec lui.
+After=pipewire.service wireplumber.service
+Requires=pipewire.service
+PartOf=pipewire.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/easypeasyeffects daemon
+Restart=on-failure
+RestartSec=2
+# Le daemon ne parle qu'à PipeWire : aucun accès réseau ni privilège.
+NoNewPrivileges=true
+PrivateNetwork=true
+RestrictAddressFamilies=AF_UNIX
+LockPersonality=true
+MemoryDenyWriteExecute=true
+
+[Install]
+WantedBy=pipewire.service

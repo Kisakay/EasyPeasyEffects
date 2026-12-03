@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=EasyPeasyEffects
+GenericName=Microphone Effects
+Comment=Clean up your microphone: noise suppression, gate, equalizer, compressor (PipeWire)
+Exec=easypeasyeffects
+Icon=easypeasyeffects
+Terminal=false
+Categories=AudioVideo;Audio;
+Keywords=pipewire;microphone;noise;rnnoise;denoise;equalizer;compressor;easyeffects;voice;
+StartupWMClass=easypeasyeffects
