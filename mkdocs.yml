@@ -1,5 +1,5 @@
 site_name: EasyPeasyEffects
-site_url: https://kisakay.github.io/EasyPeasyEffects/
+site_url: https://easy-peasy-effects.v.bzh/
 site_description: Microphone effects for PipeWire (noise suppression, gate, EQ, compressor) that never touch your other streams.
 site_author: EasyPeasyEffects contributors
 repo_url: https://github.com/Kisakay/EasyPeasyEffects

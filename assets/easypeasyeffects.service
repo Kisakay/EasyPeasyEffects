@@ -1,6 +1,6 @@
 [Unit]
 Description=EasyPeasyEffects microphone effects
-Documentation=https://github.com/Kisakay/EasyPeasyEffects
+Documentation=https://easy-peasy-effects.v.bzh/
 # Le moteur vit dans le graphe PipeWire : il démarre et s'arrête avec lui.
 After=pipewire.service wireplumber.service
 Requires=pipewire.service

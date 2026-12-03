@@ -8,9 +8,9 @@
 
 Rust · PipeWire native · RNNoise built in · NixOS ready
 
-[Documentation](https://kisakay.github.io/EasyPeasyEffects/) ·
+[Documentation](https://easy-peasy-effects.v.bzh/) ·
 [Install](#install) ·
-[Effects](https://kisakay.github.io/EasyPeasyEffects/effects/) ·
+[Effects](https://easy-peasy-effects.v.bzh/effects/) ·
 [CLI](#command-line)
 
 </div>
@@ -130,7 +130,7 @@ easypeasyeffects ctl preset load Broadcast
 easypeasyeffects ctl bypass
 ```
 
-See the [CLI reference](https://kisakay.github.io/EasyPeasyEffects/cli/).
+See the [CLI reference](https://easy-peasy-effects.v.bzh/cli/).
 
 ## License
 
