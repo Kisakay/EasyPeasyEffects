@@ -1,18 +1,14 @@
 <div align="center">
-
-<img src="assets/easypeasyeffects.svg" alt="" width="96">
-
-# EasyPeasyEffects
-
-**Microphone effects for PipeWire that never touch your other streams.**
-
-Rust · PipeWire native · RNNoise built in · NixOS ready
-
-[Documentation](https://easy-peasy-effects.v.bzh/) ·
-[Install](#install) ·
-[Effects](https://easy-peasy-effects.v.bzh/effects/) ·
-[CLI](#command-line)
-
+  <img src="assets/easypeasyeffects.svg" alt="" width="96">
+  <h1>EasyPeasyEffects</h1>
+  <p><strong>Microphone effects for PipeWire that never touch your other streams.</strong></p>
+  <p>Rust · PipeWire native · RNNoise built in · NixOS ready</p>
+  <p>
+    <a href="https://easy-peasy-effects.v.bzh/">Documentation</a> ·
+    <a href="#install">Install</a> ·
+    <a href="https://easy-peasy-effects.v.bzh/effects/">Effects</a> ·
+    <a href="#command-line">CLI</a>
+  </p>
 </div>
 
 EasyPeasyEffects cleans up your voice (noise suppression, noise gate,
