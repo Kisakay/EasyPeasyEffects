@@ -2,7 +2,7 @@
 
 All notable changes to EasyPeasyEffects. Versions follow [SemVer](https://semver.org/).
 
-## [0.1.0] - unreleased
+## [0.1.0] - 2026-12-03
 
 ### Added
 
@@ -29,3 +29,5 @@ All notable changes to EasyPeasyEffects. Versions follow [SemVer](https://semver
 - **Nix flake** with package, overlay, NixOS module and home-manager module,
   a hardened systemd user service, and `.deb` / `.rpm` / Arch packages built
   by CI.
+
+[0.1.0]: https://github.com/Kisakay/EasyPeasyEffects/releases/tag/v0.1.0
