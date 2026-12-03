@@ -1,0 +1,80 @@
+site_name: EasyPeasyEffects
+site_url: https://kisakay.github.io/EasyPeasyEffects/
+site_description: Microphone effects for PipeWire (noise suppression, gate, EQ, compressor) that never touch your other streams.
+site_author: EasyPeasyEffects contributors
+repo_url: https://github.com/Kisakay/EasyPeasyEffects
+repo_name: Kisakay/EasyPeasyEffects
+edit_uri: edit/main/docs/
+copyright: EasyPeasyEffects is free software under the GPL-3.0-only licence
+
+theme:
+  name: material
+  language: en
+  logo: assets/icon.svg
+  favicon: assets/icon.svg
+  icon:
+    repo: fontawesome/brands/github
+    edit: material/pencil-outline
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: cyan
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: cyan
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+    - content.action.edit
+    - toc.follow
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Kisakay/EasyPeasyEffects
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: "#"
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Guides:
+      - The window: gui.md
+      - Effects: effects.md
+      - CLI reference: cli.md
+      - Configuration: configuration.md
+  - Why not EasyEffects?: comparison.md
+  - Troubleshooting & FAQ: faq.md
+  - Contributing: contributing.md

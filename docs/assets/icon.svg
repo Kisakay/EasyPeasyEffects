@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2B3A55"/>
+      <stop offset="1" stop-color="#14262A"/>
+    </linearGradient>
+    <linearGradient id="mic" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8FF0D2"/>
+      <stop offset="1" stop-color="#4FC7A4"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bg)"/>
+  <!-- Micro -->
+  <rect x="50" y="26" width="28" height="48" rx="14" fill="url(#mic)"/>
+  <path d="M40 60 a24 24 0 0 0 48 0" fill="none" stroke="#6FE3C1" stroke-width="6" stroke-linecap="round"/>
+  <path d="M64 84 v14 M52 100 h24" fill="none" stroke="#6FE3C1" stroke-width="6" stroke-linecap="round"/>
+  <!-- Onde nettoyée : bruit à gauche, voix propre à droite -->
+  <path d="M18 46 l3 -5 l3 9 l3 -7 l3 6" fill="none" stroke="#FFB86B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+  <path d="M96 46 q4 -10 8 0 t8 0" fill="none" stroke="#8CCBFF" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Étincelle « easy » -->
+  <path d="M100 20 l2.5 6 l6 2.5 l-6 2.5 l-2.5 6 l-2.5 -6 l-6 -2.5 l6 -2.5 z" fill="#FFE07A"/>
+</svg>

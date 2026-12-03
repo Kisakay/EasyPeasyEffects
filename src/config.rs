@@ -376,6 +376,20 @@ pub fn delete_preset(name: &str) -> Result<(), String> {
 mod tests {
     use super::*;
 
+    /// L'exemple de `docs/configuration.md` se charge tel quel.
+    #[test]
+    fn documented_example_parses() {
+        let doc = include_str!("../docs/configuration.md");
+        let start = doc.find("```toml\n").expect("toml block") + 8;
+        let end = start + doc[start..].find("```").expect("end of block");
+        let mut cfg: Config = toml::from_str(&doc[start..end]).expect("documented config");
+        cfg.sanitize();
+        let kinds: Vec<EffectKind> = cfg.effects.iter().map(|e| e.kind()).collect();
+        assert_eq!(kinds, [EffectKind::Denoise, EffectKind::Equalizer, EffectKind::Limiter]);
+        let Params::Equalizer { bands } = &cfg.effects[1].params else { panic!("not an equalizer") };
+        assert_eq!(bands.len(), 1);
+    }
+
     #[test]
     fn default_is_clean_voice() {
         let c = Config::default();
