@@ -111,6 +111,8 @@ struct Engine {
     version: String,
 
     clients: BTreeMap<u64, ClientState>,
+    /// Client qui choisit le micro (`Command::Manage`) et son nom affiché.
+    manager: Option<(u64, String)>,
     pongs: Vec<(u64, u64)>,
     last: Option<Snapshot>,
     dirty: bool,
@@ -243,6 +245,7 @@ pub fn run(cfg_path: PathBuf) -> Result<i32> {
         presets: config::list_presets(),
         version: String::new(),
         clients: BTreeMap::new(),
+        manager: None,
         pongs: vec![],
         last: None,
         dirty: true,
@@ -331,6 +334,9 @@ impl Engine {
             }
             Ev::Ipc(Inbound::Leave { client }) => {
                 self.clients.remove(&client);
+                if self.manager.as_ref().is_some_and(|m| m.0 == client) {
+                    self.manager = None;
+                }
                 self.update_level_timer();
             }
             Ev::Ipc(Inbound::Cmd { client, cmd }) => {
@@ -360,6 +366,17 @@ impl Engine {
             }
             Command::Quit => {
                 self.quitting = true;
+                return Ok(());
+            }
+            Command::Manage { by } => {
+                match by.as_deref().map(str::trim).filter(|b| !b.is_empty()) {
+                    Some(b) => {
+                        log::info!("microphone picked by {b}");
+                        self.manager = Some((client, b.chars().take(64).collect()));
+                    }
+                    None if self.manager.as_ref().is_some_and(|m| m.0 == client) => self.manager = None,
+                    None => {}
+                }
                 return Ok(());
             }
             Command::SetInput { device: Some(d) } if d == SOURCE_NAME => {
@@ -640,6 +657,7 @@ impl Engine {
             running: self.running && input_online,
             latency_ms: (self.shared.latency_ms() * 10.0).round() / 10.0,
             pipewire_version: self.version.clone(),
+            managed_by: self.manager.as_ref().map(|m| m.1.clone()),
         }
     }
 

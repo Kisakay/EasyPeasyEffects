@@ -28,6 +28,9 @@ Add `--json` before the command to print the state as JSON.
 | `preset list\|load\|save\|delete [name]` | `ctl preset save Streaming` | Presets. |
 | `quit` | `ctl quit` | Stop the engine (the virtual microphone disappears). |
 
+`status` shows *(picked by …)* next to the microphone while another program
+(VeeMeeter) chooses it through the socket's `manage` command.
+
 Effect ids are the kind's short name plus a number: `denoise1`, `gate1`,
 `eq1`, `comp1`, `autogain1`, `pitch1`, `limiter1`. Equalizer bands are
 numbered from 1: `b1.freq`, `b1.gain`, `b1.q`, `b1.kind` (0 low cut,

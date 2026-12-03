@@ -504,6 +504,11 @@ pub enum Command {
     DeletePreset {
         name: String,
     },
+    /// Un autre logiciel (VeeMeeter) choisit le micro : `by` est affiché dans
+    /// la fenêtre. Lié à la connexion : effacé quand ce client se déconnecte.
+    Manage {
+        by: Option<String>,
+    },
     Quit,
 }
 
@@ -541,6 +546,9 @@ pub struct Snapshot {
     pub running: bool,
     pub latency_ms: f32,
     pub pipewire_version: String,
+    /// Logiciel qui choisit le micro en ce moment (ex. « VeeMeeter · Mic »).
+    #[serde(default)]
+    pub managed_by: Option<String>,
 }
 
 /// Niveaux depuis le dernier envoi : crêtes linéaires et activité de chaque effet.
@@ -615,6 +623,17 @@ mod tests {
         assert!(text.contains("type = \"gate\""), "{text}");
         let back: Effect = toml::from_str(&text).unwrap();
         assert_eq!(back, e);
+    }
+
+    /// Contrat avec VeeMeeter (`src/engine/epe.rs` chez lui) : ne pas changer.
+    #[test]
+    fn manage_command_wire_format() {
+        let c: Command = serde_json::from_str(r#"{"cmd":"manage","by":"VeeMeeter · Mic"}"#).unwrap();
+        assert_eq!(c, Command::Manage { by: Some("VeeMeeter · Mic".into()) });
+        let c: Command = serde_json::from_str(r#"{"cmd":"manage","by":null}"#).unwrap();
+        assert_eq!(c, Command::Manage { by: None });
+        let c: Command = serde_json::from_str(r#"{"cmd":"set_input","device":"alsa_input.usb"}"#).unwrap();
+        assert_eq!(c, Command::SetInput { device: Some("alsa_input.usb".into()) });
     }
 
     #[test]

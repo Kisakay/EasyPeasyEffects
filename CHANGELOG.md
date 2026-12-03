@@ -23,6 +23,9 @@ All notable changes to EasyPeasyEffects. Versions follow [SemVer](https://semver
   reduction), sliders with mouse-wheel support, and the equalizer response
   curve. Presets, bypass and engine stop in the header bar.
 - **`easypeasyeffects ctl`** to drive everything from a terminal or a script.
+- **VeeMeeter integration**: a `manage` socket command lets VeeMeeter pick the
+  microphone while it is connected; the window shows *Picked by VeeMeeter ·
+  …* and locks its microphone picker until VeeMeeter lets go.
 - **Nix flake** with package, overlay, NixOS module and home-manager module,
   a hardened systemd user service, and `.deb` / `.rpm` / Arch packages built
   by CI.

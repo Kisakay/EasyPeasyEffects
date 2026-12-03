@@ -14,7 +14,7 @@ stays clean. Use **Stop engine** in the header bar to stop it.
 
 | Field | What it does |
 |---|---|
-| **Microphone** | The microphone to clean up. *System default* follows your desktop's default microphone (never EasyPeasyEffects itself). An unplugged device stays selected and comes back by itself. |
+| **Microphone** | The microphone to clean up. *System default* follows your desktop's default microphone (never EasyPeasyEffects itself). An unplugged device stays selected and comes back by itself. When VeeMeeter drives EasyPeasyEffects, it shows *Picked by VeeMeeter · …* and is set from VeeMeeter instead. |
 | **Also play on** | An output that also receives the cleaned voice, for example a VeeMeeter strip or a recorder. *Nowhere* keeps it on the virtual microphone only. |
 | **Virtual microphone** | The name applications show for the virtual microphone. Press Enter or leave the field to apply it. |
 

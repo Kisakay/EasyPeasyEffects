@@ -14,3 +14,13 @@ If you need output effects (headphone EQ, crossfeed…) or the LSP plugin
 collection, use EasyEffects. If you only want a clean voice without anything
 else changing on your desktop, EasyPeasyEffects is for you, and it pairs well
 with [VeeMeeter](https://github.com/Kisakay/VeeMeeter) for routing.
+
+## With VeeMeeter
+
+VeeMeeter drives EasyPeasyEffects natively: tick **EasyPeasyEffects** in the
+FX panel of a microphone strip (or `veemeeter ctl epe hi1 on`). VeeMeeter
+starts EasyPeasyEffects, gives it that strip's microphone, and reads the
+cleaned voice before its fader, effects and routes. While it does,
+EasyPeasyEffects' window shows *Picked by VeeMeeter · …* and its microphone
+picker is locked; everything else (effects, presets, bypass) stays editable
+on both sides.

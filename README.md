@@ -111,6 +111,13 @@ cargo build --release && ./target/release/easypeasyeffects
 4. Talk, watch the meters, and tweak or add effects. Closing the window keeps
    the virtual microphone running; **Stop engine** stops it.
 
+## With VeeMeeter
+
+[VeeMeeter](https://github.com/Kisakay/VeeMeeter) drives EasyPeasyEffects
+natively: tick **EasyPeasyEffects** in the FX panel of a microphone strip and
+VeeMeeter starts it, hands it that microphone and mixes the cleaned voice.
+Your EasyPeasyEffects window then shows *Picked by VeeMeeter*.
+
 ## Command line
 
 ```sh

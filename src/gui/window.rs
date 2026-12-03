@@ -468,9 +468,19 @@ impl App {
             names.push(Some(d.name.clone()));
         }
         let selected = picked(&mut labels, &mut names, cfg.input.as_ref());
-        let input =
-            widget::dropdown(labels, selected, move |i| Message::Cmd(Command::SetInput { device: names[i].clone() }))
-                .width(Length::Fill);
+        // Choisi par un autre logiciel (VeeMeeter) : affiché, pas modifiable ici.
+        let input: Element<'a, Message> = match &st.managed_by {
+            Some(by) => widget::column::with_capacity(2)
+                .spacing(2)
+                .push(text::body(selected.map(|i| labels[i].clone()).unwrap_or_default()))
+                .push(colored(text::caption(format!("Picked by {by}")).into(), T::VOICE))
+                .into(),
+            None => widget::dropdown(labels, selected, move |i| {
+                Message::Cmd(Command::SetInput { device: names[i].clone() })
+            })
+            .width(Length::Fill)
+            .into(),
+        };
 
         // Sortie qui reçoit aussi la voix traitée.
         let mut labels = vec!["Nowhere (virtual microphone only)".to_string()];
@@ -500,7 +510,7 @@ impl App {
         };
         let pickers = widget::row::with_capacity(3)
             .spacing(12)
-            .push(field("MICROPHONE", input.into()))
+            .push(field("MICROPHONE", input))
             .push(field("ALSO PLAY ON", target.into()))
             .push(field("VIRTUAL MICROPHONE", name.into()));
 
@@ -613,7 +623,9 @@ impl App {
     fn activity_view<'a>(&'a self, e: &'a Effect, live: bool) -> Element<'a, Message> {
         let a = if live { self.activity.get(&e.id).copied().unwrap_or(0.0) } else { 0.0 };
         let (frac, color, label) = match e.kind().activity() {
-            Activity::Reduction => ((a / 24.0).clamp(0.0, 1.0), T::REDUCE, format!("−{:.1} dB", a.max(0.0)).replace("−0.0", "0.0")),
+            Activity::Reduction => {
+                ((a / 24.0).clamp(0.0, 1.0), T::REDUCE, format!("−{:.1} dB", a.max(0.0)).replace("−0.0", "0.0"))
+            }
             Activity::Gain => ((a.abs() / 24.0).clamp(0.0, 1.0), T::VOICE, format!("{a:+.1} dB")),
             Activity::Voice => (a.clamp(0.0, 1.0), T::MINT, format!("voice {:.0} %", a * 100.0)),
             Activity::None => return widget::space().into(),

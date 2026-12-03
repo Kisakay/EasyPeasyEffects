@@ -336,7 +336,8 @@ fn print_status(st: &Snapshot) {
         (None, None) => "none found".into(),
     };
     let online = if st.input_online { "" } else { "  [unplugged]" };
-    println!("MICROPHONE   {input}{online}");
+    let by = st.managed_by.as_ref().map(|b| format!("  (picked by {b})")).unwrap_or_default();
+    println!("MICROPHONE   {input}{online}{by}");
     println!("VIRTUAL MIC  {}  ({})", c.name, st.source_name);
     match &c.target {
         Some(t) => {
