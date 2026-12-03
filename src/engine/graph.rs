@@ -5,16 +5,9 @@ use std::collections::BTreeMap;
 #[derive(Clone, Debug, Default)]
 pub struct GNode {
     pub id: u32,
-    pub serial: Option<u64>,
     pub name: String,
     pub class: String,
     pub description: String,
-    pub app_name: Option<String>,
-    pub media_name: Option<String>,
-    pub icon: Option<String>,
-    pub channels: Vec<String>,
-    /// Flux de mesure (`stream.monitor`) : VU-mètres de pavucontrol, du bureau, les nôtres.
-    pub monitor: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -48,29 +41,14 @@ pub type Props<'a> = &'a dyn Fn(&str) -> Option<String>;
 
 impl Graph {
     pub fn add_node(&mut self, id: u32, p: Props) {
-        let channels = p("audio.position")
-            .map(|s| {
-                s.trim_matches(|c| c == '[' || c == ']')
-                    .split([',', ' '])
-                    .filter(|c| !c.is_empty())
-                    .map(|c| c.trim().to_string())
-                    .collect()
-            })
-            .unwrap_or_default();
         let name = p("node.name").unwrap_or_default();
         self.nodes.insert(
             id,
             GNode {
                 id,
-                serial: p("object.serial").and_then(|s| s.parse().ok()),
                 description: p("node.description").or_else(|| p("node.nick")).unwrap_or_else(|| name.clone()),
                 name,
                 class: p("media.class").unwrap_or_default(),
-                app_name: p("application.name"),
-                media_name: p("media.name"),
-                icon: p("application.icon-name").or_else(|| p("application.process.binary")),
-                channels,
-                monitor: p("stream.monitor").as_deref() == Some("true"),
             },
         );
     }

@@ -41,7 +41,6 @@ enum Ev {
     CoreInfo { version: String },
     Running(bool),
     Synced,
-    Wake,
     Ipc(Inbound),
     Quit,
 }
@@ -124,9 +123,7 @@ pub fn run(cfg_path: PathBuf) -> Result<i32> {
         Some(c) => c,
         None => {
             log::info!("first run: starting from the Clean voice preset");
-            let mut c = Config::default();
-            c.preset = Some("Clean voice".into());
-            c
+            Config { preset: Some("Clean voice".into()), ..Config::default() }
         }
     };
     let listener = ipc::bind()?;
@@ -317,7 +314,6 @@ impl Engine {
             }
             Ev::CoreInfo { version } => self.version = version,
             Ev::Running(on) => self.running = on,
-            Ev::Wake => {}
             Ev::Synced => {
                 self.sync_round += 1;
                 if self.sync_round == 1 {

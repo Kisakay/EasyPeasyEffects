@@ -397,9 +397,11 @@ mod tests {
 
     #[test]
     fn roundtrip_toml() {
-        let mut c = Config::default();
-        c.input = Some("alsa_input.usb-mic".into());
-        c.target = Some("veemeeter.vi3".into());
+        let c = Config {
+            input: Some("alsa_input.usb-mic".into()),
+            target: Some("veemeeter.vi3".into()),
+            ..Config::default()
+        };
         let text = toml::to_string_pretty(&c).unwrap();
         assert!(text.contains("[[effect]]"), "{text}");
         let back: Config = toml::from_str(&text).unwrap();
