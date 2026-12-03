@@ -5,6 +5,7 @@ mod config;
 mod ctl;
 mod dsp;
 mod engine;
+mod gui;
 mod ipc;
 mod model;
 
@@ -22,6 +23,7 @@ struct Args {
 #[argh(subcommand)]
 enum Sub {
     Daemon(DaemonArgs),
+    Gui(GuiArgs),
     Ctl(ctl::CtlArgs),
 }
 
@@ -32,6 +34,15 @@ struct DaemonArgs {
     /// config file (default: $XDG_CONFIG_HOME/easypeasyeffects/config.toml)
     #[argh(option)]
     config: Option<PathBuf>,
+}
+
+/// Open the window (default; starts the daemon if needed).
+#[derive(FromArgs)]
+#[argh(subcommand, name = "gui")]
+struct GuiArgs {
+    /// do not start the daemon automatically
+    #[argh(switch)]
+    no_spawn: bool,
 }
 
 fn main() {
@@ -46,10 +57,8 @@ fn main() {
             }
         },
         Some(Sub::Ctl(a)) => ctl::run(a),
-        None => {
-            eprintln!("usage: easypeasyeffects <daemon|ctl>");
-            2
-        }
+        Some(Sub::Gui(a)) => gui::launch(!a.no_spawn),
+        None => gui::launch(true),
     };
     std::process::exit(code);
 }
